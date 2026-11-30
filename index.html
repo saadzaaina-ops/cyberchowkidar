@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050816">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Cyber Chowkidar</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<div class="row" style="justify-content:space-between"><h1><img class="logo" alt="Cyber Chowkidar logo" src="logo.png"> Cyber Chowkidar<small>Pakistan ka scam checker · understands Roman Urdu</small></h1>
+<span><button class="alt" id="en">English</button><button class="alt" id="ur">Roman Urdu</button></span></div>
+<p class="sub" id="sub"></p><p class="pills"><span>🔒 Runs in your browser</span><span>🗂️ Nothing stored</span><span>📏 Rule-based, not AI</span></p>
+<textarea id="inp" placeholder="Paste a suspicious message here… / Shak wala message yahan paste karein…"></textarea>
+<div><button id="go">Check message</button><button class="alt" id="clr">Clear</button>
+<span class="note"> Try: </span><button class="alt" data-ex="0">Hacked-friend</button><button class="alt" data-ex="1">Prize</button><button class="alt" data-ex="2">Bank</button><button class="alt" data-ex="3">Job</button></div>
+<div id="out"></div>
+<p class="note"><b>No flags does not mean safe.</b> It is  not legal advice. Everything runs in your browser; nothing is sent or stored. Offence mappings are approximate: always verify the current section of the law.</p>
+
+<details><summary>Test on your own labelled messages</summary>
+<p class="note">Paste a JSON array like <code>[{"text":"...","label":"scam"},{"text":"...","label":"genuine"}]</code>. Use your locked-away half only once, at the end. Redact private details first.</p>
+<textarea id="tj" style="min-height:90px"></textarea><button id="rt">Run test</button><div id="tres"></div></details>
+</main>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>{try{navigator.serviceWorker.register("sw.js")}catch(e){}})}</script>
+</body></html>
